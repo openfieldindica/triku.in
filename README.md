@@ -1,6 +1,8 @@
 # Triku public website
 
-Static public pages for triku.in. GitHub Pages remains the live host until a separately approved DNS cutover. This PR does not change Pages configuration or publish to AWS.
+Static public pages for `https://triku.in`. As of 5 November 2026, Namecheap apex/www DNS points to the AWS CloudFront distribution `E1PVBO8FXCYZZO`, backed by a private, versioned S3 bucket. GitHub Pages was retained as a temporary rollback path at that cutover; merging this repository does not publish to AWS.
+
+At the 6 November 2026 verification, the AWS website release was `42043197344-1`, built from `caa51f7` and deployed by [run 42046698604](https://github.com/openfieldindica/triku-production-deploy/actions/runs/42046698604). That release included the account-deletion pages at `/delete-account/` and `/delete-account/staging/`. On 6 November, both paths, the homepage, and `/privacy.html` returned HTTP 200 over HTTPS. A successful page load does not verify the deletion API flow.
 
 ## Release artifact
 
@@ -35,7 +37,7 @@ Missing dependencies, CSS cycles, module imports, HTML `base`/`srcset`, and sour
 files in the reserved `releases/` namespace fail the build. Introduce a module
 bundler or extend these checks before adopting those constructs.
 
-The account-deletion page is a separate PR. Build a fresh artifact after that PR merges; this hosting change does not itself ship deletion or change API CORS. Existing Pages branch publishing can still publish merged public page changes until Pages is disabled during cutover; merging this tooling only adds non-product files.
+The account-deletion page merged in website PR #3 and was included in that November AWS release. The reviewed production API task template lists both website hosts in `CORS_ORIGIN`. Verify actual browser preflight, OTP and deletion behavior with a controlled test account before claiming end-to-end deletion works. GitHub Pages branch publishing was retained at that checkpoint; verify its current state before retiring the rollback path. Consult the deployment repository release history for subsequent AWS releases.
 
 ## App legal documents
 
